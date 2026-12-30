@@ -1,0 +1,14 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "it.librodeicanti.app",
+      "sha256_cert_fingerprints": [
+        "46:53:35:07:BE:21:59:6B:3E:65:1C:61:62:48:8D:0E:95:39:95:57:69:40:8D:F6:D1:58:74:C9:9F:A3:7E:05",
+        "9D:90:B9:A7:A4:1F:46:BE:02:BE:17:61:5A:52:5A:3E:63:F4:84:5B:79:D9:10:E4:48:6A:23:B8:EF:60:E0:CD",
+        "EF:5E:18:C7:50:7D:23:32:C9:7A:E7:B2:37:C6:DC:9B:48:CC:6C:6E:21:F0:EB:9E:3A:C4:8B:1D:C5:DE:92:BE"
+      ]
+    }
+  }
+]
