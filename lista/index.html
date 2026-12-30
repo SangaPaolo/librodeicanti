@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="it">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Libro dei Canti – Lista condivisa</title>
+	<meta name="robots" content="noindex" />
+	<style>
+		:root { --bg: #00708b; --card: #ffffff; --text: #1c0f13; --muted: #5d6f75; --accent: #00708b; --soft: #e6f1f4; }
+		@media (prefers-color-scheme: dark) {
+			:root { --bg: #0c1a1f; --card: #15272e; --text: #eaf2f5; --muted: #8a9da4; --accent: #4fb3cc; --soft: #1e3740; }
+		}
+		* { box-sizing: border-box; }
+		body {
+			margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+			padding: 24px 16px; background: var(--bg); color: var(--text);
+			font-family: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+		}
+		main { width: 100%; max-width: 420px; background: var(--card); border-radius: 24px; padding: 28px 24px; text-align: center; }
+		h1 { font-size: 28px; font-weight: 900; margin: 0 0 4px; }
+		.name { font-size: 22px; font-weight: 800; margin: 16px 0 4px; word-break: break-word; }
+		p { color: var(--muted); margin: 8px 0; line-height: 1.45; }
+		a.button {
+			display: block; margin-top: 20px; padding: 14px; border-radius: 999px; background: var(--accent);
+			color: #fff; font-weight: 800; font-size: 17px; text-decoration: none;
+		}
+		a.button.secondary { background: var(--soft); color: var(--accent); margin-top: 12px; }
+		.hidden { display: none; }
+	</style>
+</head>
+<body>
+	<!--
+		Shared list: https://librodeicantidigitale.it/lista/?t=Titolo&s=12.5.33
+		With the app installed the link opens it directly (Universal Links /
+		App Links, see .well-known/): this page is for whoever doesn't have it.
+		The whole list travels in the link: nothing is saved or sent anywhere.
+		Older links (/?t=…&s=…) are still handled by ../index.html.
+	-->
+	<main>
+		<h1>Libro dei Canti</h1>
+		<div id="name" class="name"></div>
+		<p id="info">Ti hanno condiviso una lista di canti. Per aprirla installa l'app: è gratuita.</p>
+		<a id="store" class="button" href="https://apps.apple.com/app/id6837784725">Scarica dall'App Store</a>
+		<p id="android">Su Android arriva presto su Google Play.</p>
+		<a id="open" class="button secondary" href="#">Hai già l'app? Apri la lista</a>
+		<p id="invalid" class="hidden">Questo link non contiene una lista valida.</p>
+	</main>
+	<script>
+		(function () {
+			var params = new URLSearchParams(location.search);
+			var title = (params.get("t") || "").slice(0, 80);
+			var songs = params.get("s") || "";
+			if (!title || !/^[0-9.]+$/.test(songs)) {
+				["info", "store", "android", "open"].forEach(function (el) { document.getElementById(el).classList.add("hidden"); });
+				document.getElementById("invalid").classList.remove("hidden");
+				return;
+			}
+			document.getElementById("name").textContent = title;
+			// The app's own address: works also with version 1.0, which has no Universal Links.
+			document.getElementById("open").href = "librodeicanti://lista/importa?" + new URLSearchParams({ t: title, s: songs }).toString();
+		})();
+	</script>
+</body>
+</html>
