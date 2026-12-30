@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["2D8UPFXDBB.it.librodeicanti.app"],
+        "components": [
+          { "/": "/canto/*", "comment": "Canto condiviso" },
+          { "/": "/lista/*", "comment": "Lista condivisa" }
+        ]
+      }
+    ]
+  }
+}
